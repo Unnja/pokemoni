@@ -1144,7 +1144,7 @@
     "price": "9 299 Kč"
   },
   "Najada_30th Celebration: Espeon Ultra-Premium Collection": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "8 499 Kč"
   },
   "Najada_30th Celebration: Mew Figure Collection": {
@@ -1158,5 +1158,9 @@
   "Najada_30th Celebration: Ditto Premium Collection": {
     "in_stock": true,
     "price": "2 399 Kč"
+  },
+  "Veselý drak_Pokémon Sword and Shield - Lost Origin Elite Trainer Box – Giratina VSTAR": {
+    "in_stock": true,
+    "price": "5 999 Kč"
   }
 }
