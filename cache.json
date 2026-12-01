@@ -593,7 +593,7 @@
   },
   "Cech_Pokémon TCG: ME06 Delta Reign - Elite Trainer Box": {
     "in_stock": true,
-    "price": "419 Kč"
+    "price": "239 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Ditto Premium Collection": {
     "in_stock": false,
@@ -1194,5 +1194,9 @@
   "Ceskatrafika_Pokémon TCG Chaos Rising Booster": {
     "in_stock": true,
     "price": "149 Kč"
+  },
+  "Cech_Pokémon TCG: Mega Forces Tin": {
+    "in_stock": false,
+    "price": "1 099 Kč"
   }
 }
