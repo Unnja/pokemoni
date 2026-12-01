@@ -856,7 +856,7 @@
     "price": "539 Kč"
   },
   "Najada_Deck Crafter's Collection: Meowth ex": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "299 Kč"
   },
   "Najada_30th Celebration: Zapdos & Hisuian Zorua Mini Tin": {
@@ -1166,5 +1166,17 @@
   "Modroocko_Pokémon TCG: 30th Celebration - Elite Trainer Box": {
     "in_stock": true,
     "price": "3 298 Kč"
+  },
+  "Najada_30th Celebration Booster Box (čínsky)": {
+    "in_stock": false,
+    "price": "2 499 Kč"
+  },
+  "Najada_30th Celebration Booster Box (japonsky)": {
+    "in_stock": true,
+    "price": "6 299 Kč"
+  },
+  "Najada_30th Celebration Booster (japonsky)": {
+    "in_stock": true,
+    "price": "339 Kč"
   }
 }
