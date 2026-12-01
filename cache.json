@@ -1105,11 +1105,11 @@
   },
   "UPC_Pokémon TCG: 30th Celebration Ultra Premium Collection - Night": {
     "in_stock": false,
-    "price": "6 060 Kč"
+    "price": "9 999 Kč"
   },
   "UPC_Pokémon TCG: 30th Celebration Ultra Premium Collection - Day": {
-    "in_stock": false,
-    "price": "6 060 Kč"
+    "in_stock": true,
+    "price": "9 999 Kč"
   },
   "Najada_Delta Reign Booster": {
     "in_stock": true,
