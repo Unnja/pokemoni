@@ -1202,5 +1202,13 @@
   "Smarty_Pokémon TCG: 30th Celebration Pikachu Vol. 4 Figure Blind Box (Chinese)": {
     "in_stock": true,
     "price": "784 Kč"
+  },
+  "Smarty_Pokémon TCG: 30th Celebration Ditto Premium Collection": {
+    "in_stock": false,
+    "price": "1 239 Kč"
+  },
+  "Smarty_Pokémon Company": {
+    "in_stock": false,
+    "price": "1 156 Kč"
   }
 }
