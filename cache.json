@@ -717,11 +717,11 @@
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Battle Deck - Umbreon ex": {
     "in_stock": true,
-    "price": "799 Kč"
+    "price": "749 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Battle Deck - Espeon ex": {
     "in_stock": true,
-    "price": "799 Kč"
+    "price": "749 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: Deck Crafters Collection 2026": {
     "in_stock": true,
@@ -745,7 +745,7 @@
   },
   "Blindbox_Pokémon Pokémon TCG: Delta Reign Elite Trainer Box": {
     "in_stock": true,
-    "price": "1 799 Kč"
+    "price": "1 749 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Ultra Premium Collection - Day": {
     "in_stock": false,
@@ -1210,5 +1210,9 @@
   "Najada_30th Celebration Booster Box (japonsky)": {
     "in_stock": true,
     "price": "6 299 Kč"
+  },
+  "Najada_White Flare Jumbo Booster (čínsky)": {
+    "in_stock": true,
+    "price": "329 Kč"
   }
 }
