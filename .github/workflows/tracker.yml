@@ -3,6 +3,9 @@ name: Pokemon Tracker
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: pokemon-tracker-group
   cancel-in-progress: false
@@ -35,6 +38,7 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           webhook_url = os.environ.get('DISCORD_WEBHOOK', '').strip()
+          MAX_UPC_PRICE = 7200  # Pošle notifikaci jen pokud je UPC do 7 200 Kč (změň na 15000, pokud chceš všechny)
 
           urls_to_check = [
               ('Veselý drak', 'https://www.vesely-drak.cz/produkty/specialni-sety/', False),
@@ -57,7 +61,7 @@ jobs:
               ('UPC7', 'https://www.vesely-drak.cz/produkty/specialni-sety/19147-pokemon-30th-celebration-ultra-premium-collection-night/', True),
               ('UPC8', 'https://www.vesely-drak.cz/produkty/specialni-sety/19146-pokemon-30th-celebration-ultra-premium-collection-day/', True),
               ('UPC9', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-night-30x-booster-ean901337-skup701563.php#top', True),
-              ('UPC10', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day-30x-booster-ean901336-skup701563.php#top', True)
+              ('UPC10', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day-30x-booster-ean901336-skup701563.php#top', True),
               ('UPC11', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-night', True),
               ('UPC12', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-day', True)
           ]
@@ -73,13 +77,13 @@ jobs:
               try:
                   with open(cache_file, 'r', encoding='utf-8') as f:
                       known_products = json.load(f)
-              except:
+              except Exception:
                   known_products = {}
 
           def is_target_upc(title):
               t = title.lower()
-              has_upc = any(k in t for k in ['ultra premium', 'ultra-premium', 'upc'])
-              has_30th = any(k in t for k in ['30th', 'day', 'night', 'umbreon', 'espeon', 'upc'])
+              has_upc = any(k in t for k in ['ultra premium', 'ultra-premium', 'ultrapremium', 'upc'])
+              has_30th = any(k in t for k in ['30th', 'day', 'night', 'umbreon', 'espeon', 'celebration'])
               return has_upc and has_30th
 
           def is_pokemon_item(title, require_pokemon_kw=True):
@@ -114,7 +118,7 @@ jobs:
               and 'Poslední kus v prodejně' not in k
               and '€' not in v.get('price', '')
               and not (k.startswith('Cech_') and (parse_price_num(v.get('price', '')) or 0) < 100)
-              and not (k.startswith('UPC_') and not is_target_upc(k.split('_', 1)[-1]))
+              and not (k.startswith('UPC') and not is_target_upc(k.split('_', 1)[-1]))
           }
 
           def clean_title_text(raw):
@@ -166,10 +170,12 @@ jobs:
               item_id = f"{shop_name}_{title}"
               prev_data = known_products.get(item_id)
               target = is_target_upc(title)
+              new_num = parse_price_num(price)
+              price_ok = (new_num is None) or (new_num <= MAX_UPC_PRICE)
 
               if prev_data is None:
                   known_products[item_id] = {'in_stock': in_stock, 'price': price}
-                  if in_stock and target:
+                  if in_stock and target and price_ok:
                       notifications.append({
                           'type': '🆕 NOVINKA SKLADEM',
                           'shop': shop_name,
@@ -183,9 +189,8 @@ jobs:
                   was_in_stock = prev_data.get('in_stock', False)
                   old_price_str = prev_data.get('price', '')
                   old_num = parse_price_num(old_price_str)
-                  new_num = parse_price_num(price)
 
-                  if target:
+                  if target and price_ok:
                       if not was_in_stock and in_stock:
                           price_info = f"{old_price_str} ➔ {price}" if (old_num and new_num and old_num != new_num) else price
                           notifications.append({
@@ -197,7 +202,7 @@ jobs:
                               'url': product_url,
                               'color': 15844367
                           })
-                      elif old_num and new_num and new_num < old_num:
+                      elif in_stock and old_num and new_num and new_num < old_num:
                           notifications.append({
                               'type': '📉 ZLEVNĚNO',
                               'shop': shop_name,
@@ -229,7 +234,7 @@ jobs:
                   try:
                       if use_browser:
                           page.goto(url, wait_until='domcontentloaded', timeout=30000)
-                          page.wait_for_timeout(5000)
+                          page.wait_for_timeout(4000)
                           if shop_name == 'Najada' and '€' in page.content():
                               try:
                                   curr_btn = page.locator("header, nav").locator("button, a, [role='button'], div, span").filter(has_text=re.compile(r'^\s*(EUR|€)\s*$')).first
@@ -243,7 +248,7 @@ jobs:
                               except Exception:
                                   pass
                           page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
-                          page.wait_for_timeout(2000)
+                          page.wait_for_timeout(1500)
                           html = page.content()
                       else:
                           resp = requests.get(url, headers=headers, timeout=15)
@@ -261,7 +266,7 @@ jobs:
                   require_kw = (shop_name != 'Najada')
                   min_title_len = 12 if require_kw else 6
 
-                  if shop_name == 'UPC':
+                  if shop_name.startswith('UPC'):
                       h1 = soup.find('h1')
                       if h1:
                           title = clean_title_text(h1.get_text(" ", strip=True))
