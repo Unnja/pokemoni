@@ -60,8 +60,8 @@ jobs:
               ('UPC6', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', True),
               ('UPC7', 'https://www.vesely-drak.cz/produkty/specialni-sety/19147-pokemon-30th-celebration-ultra-premium-collection-night/', True),
               ('UPC8', 'https://www.vesely-drak.cz/produkty/specialni-sety/19146-pokemon-30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC9', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-night-30x-booster-ean901337-skup701563.php#top', True),
-              ('UPC10', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day-30x-booster-ean901336-skup701563.php#top', True),
+              ('UPC9', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-night-30x-booster-ean901337-skup701563.php', True),
+              ('UPC10', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day-30x-booster-ean901336-skup701563.php', True),
               ('UPC11', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-night', True),
               ('UPC12', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-day', True)
           ]
@@ -267,18 +267,33 @@ jobs:
                   min_title_len = 12 if require_kw else 6
 
                   if shop_name.startswith('UPC'):
-                      h1 = soup.find('h1')
-                      if h1:
-                          title = clean_title_text(h1.get_text(" ", strip=True))
-                          for rel in soup.find_all(['div', 'section'], class_=lambda c: c and any(
-                              k in c.lower() for k in ['related', 'souvisej', 'similar', 'recommend', 'cross', 'upsell']
-                          )):
-                              rel.decompose()
+                      for rel in soup.find_all(['div', 'section'], class_=lambda c: c and any(
+                          k in c.lower() for k in ['related', 'souvisej', 'similar', 'recommend', 'cross', 'upsell']
+                      )):
+                          rel.decompose()
 
+                      h1 = soup.find('h1')
+                      raw_title = h1.get_text(" ", strip=True) if h1 else (soup.title.string.split('|')[0] if soup.title and soup.title.string else "")
+                      title = clean_title_text(raw_title)
+
+                      card_text = ""
+                      price = None
+
+                      if 'blaznidohracek.cz' in url:
+                          main_col = h1.parent if h1 else soup.body
+                          while main_col and main_col.parent and main_col.parent.name not in ['body', 'html']:
+                              txt = main_col.get_text(" ", strip=True)
+                              if 'DPH:' in txt and 'Kč' in txt:
+                                  m = re.search(r'DPH:\s*\d+\s*%.*?(\d[\d\s\xa0]*)\s*Kč', txt)
+                                  if m:
+                                      num = int(re.sub(r'\s+', '', m.group(1)))
+                                      price = f"{num:,}".replace(",", " ") + " Kč"
+                                      card_text = txt
+                                      break
+                              main_col = main_col.parent
+                      elif h1:
                           parent = h1.parent
-                          card_text = ""
-                          price = None
-                          for _ in range(6):
+                          for _ in range(7):
                               if not parent:
                                   break
                               txt = parent.get_text(" ", strip=True)
@@ -290,14 +305,16 @@ jobs:
                                       break
                               parent = parent.parent
 
-                          if title and price:
-                              in_stock, stock_label = detect_stock(card_text, strict=True)
-                              shop_items[title] = {
-                                  'price': price,
-                                  'in_stock': in_stock,
-                                  'stock_label': stock_label,
-                                  'url': url
-                              }
+                      if title and price:
+                          in_stock, stock_label = detect_stock(card_text, strict=True)
+                          shop_items[title] = {
+                              'price': price,
+                              'in_stock': in_stock,
+                              'stock_label': stock_label,
+                              'url': url
+                          }
+                      else:
+                          print(f"[{shop_name}] Debug - title: '{title}', price: '{price}', len_html: {len(html)}")
                   elif shop_name == 'Najada':
                       for a in soup.find_all('a', href=True):
                           if a.find_parent(['header', 'nav', 'footer']):
