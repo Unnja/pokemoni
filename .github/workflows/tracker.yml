@@ -74,7 +74,11 @@ jobs:
               ('UPC19', 'https://www.bambule.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-night/', True),
               ('UPC20', 'https://www.bambule.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day/', True),
               ('UPC21', 'https://www.zabavnehry.cz/p/pokemon-tcg-30th-celebration-ultra-premium-collection-night', True),
-              ('UPC22', 'https://www.zabavnehry.cz/p/pokemon-tcg-30th-celebration-ultra-premium-collection-day', True)
+              ('UPC22', 'https://www.zabavnehry.cz/p/pokemon-tcg-30th-celebration-ultra-premium-collection-day', True),
+              ('UPC23', 'https://www.cdmc.cz/premiove-kolekce/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
+              ('UPC24', 'https://www.cdmc.cz/premiove-kolekce/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
+              ('UPC25', 'https://www.blacklotus.cz/pokemon-tcg---30th-celebrations-ultra-premium-collection-night/', True),
+              ('UPC26', 'https://www.blacklotus.cz/pokemon-tcg---30th-celebrations-ultra-premium-collection-day/', True)
           ]
 
           headers = {
