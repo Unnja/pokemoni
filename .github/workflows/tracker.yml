@@ -48,12 +48,12 @@ jobs:
               ('Cech', 'https://www.cechhracu.cz/kategorie/pokemon/', False),
               ('Cech', 'https://www.cechhracu.cz/kategorie/pokemon-tcg-30th-celebration/', False),
               ('Blindbox', 'https://www.blindbox.cz/merchandise/karty/', False),
-              ('UPC', 'https://www.cechhracu.cz/obchod-cechu-hracu/pokemon-tcg-30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC', 'https://www.cechhracu.cz/obchod-cechu-hracu/pokemon-tcg-30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-night.html', True),
-              ('UPC', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', True)
+              ('UPC1', 'https://www.cechhracu.cz/obchod-cechu-hracu/pokemon-tcg-30th-celebration-ultra-premium-collection-night/', True),
+              ('UPC2', 'https://www.cechhracu.cz/obchod-cechu-hracu/pokemon-tcg-30th-celebration-ultra-premium-collection-day/', True),
+              ('UPC3', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
+              ('UPC4', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
+              ('UPC5', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-night.html', True),
+              ('UPC6', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', True)
           ]
 
           headers = {
