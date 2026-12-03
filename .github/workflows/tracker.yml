@@ -38,7 +38,7 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           webhook_url = os.environ.get('DISCORD_WEBHOOK', '').strip()
-          MAX_UPC_PRICE = 7200  # Pošle notifikaci jen pokud je UPC do 7 200 Kč (změň na 15000, pokud chceš všechny)
+          MAX_UPC_PRICE = 7200
 
           urls_to_check = [
               ('Veselý drak', 'https://www.vesely-drak.cz/produkty/specialni-sety/', False),
