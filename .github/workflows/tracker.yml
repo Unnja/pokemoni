@@ -53,7 +53,13 @@ jobs:
               ('UPC3', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
               ('UPC4', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
               ('UPC5', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-night.html', True),
-              ('UPC6', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', True)
+              ('UPC6', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', True),
+              ('UPC7', 'https://www.vesely-drak.cz/produkty/specialni-sety/19147-pokemon-30th-celebration-ultra-premium-collection-night/', True),
+              ('UPC8', 'https://www.vesely-drak.cz/produkty/specialni-sety/19146-pokemon-30th-celebration-ultra-premium-collection-day/', True),
+              ('UPC9', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-night-30x-booster-ean901337-skup701563.php#top', True),
+              ('UPC10', 'https://www.blaznidohracek.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day-30x-booster-ean901336-skup701563.php#top', True)
+              ('UPC11', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-night', True),
+              ('UPC12', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-day', True)
           ]
 
           headers = {
