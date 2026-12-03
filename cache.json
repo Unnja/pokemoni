@@ -1302,5 +1302,21 @@
   "UPC22_Pokémon TCG: 30th Celebration Ultra Premium Collection - Day": {
     "in_stock": false,
     "price": "6 629 Kč"
+  },
+  "UPC23_Pokémon TCG: 30th Celebration Ultra-Premium Collection - Night (5381)": {
+    "in_stock": false,
+    "price": "6 999 Kč"
+  },
+  "UPC24_Pokémon TCG: 30th Celebration Ultra-Premium Collection - Day (5329)": {
+    "in_stock": false,
+    "price": "6 999 Kč"
+  },
+  "UPC25_Pokémon TCG — 30th Celebrations Ultra Premium Collection - Night": {
+    "in_stock": true,
+    "price": "10 999 Kč"
+  },
+  "UPC26_Pokémon TCG — 30th Celebrations Ultra Premium Collection - Day": {
+    "in_stock": true,
+    "price": "8 999 Kč"
   }
 }
