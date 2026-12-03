@@ -21,11 +21,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+          cache: 'pip'
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium
 
       - name: Install dependencies
         run: |
           pip install requests beautifulsoup4 playwright
-          playwright install chromium
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+          fi
 
       - name: Run tracking script
         env:
@@ -53,32 +63,30 @@ jobs:
               ('Cech', 'https://www.cechhracu.cz/kategorie/pokemon-tcg-30th-celebration/', False),
               ('Blindbox', 'https://www.blindbox.cz/merchandise/karty/', False),
               ('OstrovHer', 'https://www.ostrov-her.cz/e/karetni-hry-12/pokemon-tcg-327/', False),
-              ('UPC1', 'https://www.cechhracu.cz/obchod-cechu-hracu/pokemon-tcg-30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC2', 'https://www.cechhracu.cz/obchod-cechu-hracu/pokemon-tcg-30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC3', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC4', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC5', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-night.html', True),
-              ('UPC6', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', True),
-              ('UPC7', 'https://www.vesely-drak.cz/produkty/specialni-sety/19147-pokemon-30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC8', 'https://www.vesely-drak.cz/produkty/specialni-sety/19146-pokemon-30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC9', 'https://www.rcsvet.cz/30th-celebration/201687-pokemon-tcg-30th-celebration-ultra-premium-collection-night-0196214155381.html', True),
-              ('UPC10', 'https://www.rcsvet.cz/30th-celebration/201686-pokemon-tcg-30th-celebration-ultra-premium-collection-day-0196214155329.html', True),
-              ('UPC11', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-night', True),
-              ('UPC12', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-day', True),
-              ('UPC13', 'https://www.tlamagames.com/deskove-hry/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC14', 'https://www.tlamagames.com/deskove-hry/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
+              ('UPC3', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', False),
+              ('UPC4', 'https://www.ceskatrafika.com/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', False),
+              ('UPC5', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-night.html', False),
+              ('UPC6', 'https://www.blindbox.cz/merchandise/karty/pokemon-tcg-30th-celebration-ultra-premium-collection-day.html', False),
+              ('UPC7', 'https://www.vesely-drak.cz/produkty/specialni-sety/19147-pokemon-30th-celebration-ultra-premium-collection-night/', False),
+              ('UPC8', 'https://www.vesely-drak.cz/produkty/specialni-sety/19146-pokemon-30th-celebration-ultra-premium-collection-day/', False),
+              ('UPC9', 'https://www.rcsvet.cz/30th-celebration/201687-pokemon-tcg-30th-celebration-ultra-premium-collection-night-0196214155381.html', False),
+              ('UPC10', 'https://www.rcsvet.cz/30th-celebration/201686-pokemon-tcg-30th-celebration-ultra-premium-collection-day-0196214155329.html', False),
+              ('UPC11', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-night', False),
+              ('UPC12', 'https://www.xzone.cz/karetni-hra-pokemon-tcg-30th-celebration-ultrapremium-collection-day', False),
+              ('UPC13', 'https://www.tlamagames.com/deskove-hry/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', False),
+              ('UPC14', 'https://www.tlamagames.com/deskove-hry/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', False),
               ('UPC15', 'https://www.tolarie.cz/koupit_produkty/katalog/pokemon-30th-celebration-ultra-premium-collection-night', True),
               ('UPC16', 'https://www.tolarie.cz/koupit_produkty/katalog/pokemon-30th-celebration-ultra-premium-collection-day', True),
-              ('UPC17', 'https://www.nadesce.cz/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC18', 'https://www.nadesce.cz/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
+              ('UPC17', 'https://www.nadesce.cz/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', False),
+              ('UPC18', 'https://www.nadesce.cz/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', False),
               ('UPC19', 'https://www.bambule.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-night/', True),
               ('UPC20', 'https://www.bambule.cz/pokemon-tcg-30th-celebration-ultra-premium-collection-day/', True),
               ('UPC21', 'https://www.zabavnehry.cz/p/pokemon-tcg-30th-celebration-ultra-premium-collection-night', True),
               ('UPC22', 'https://www.zabavnehry.cz/p/pokemon-tcg-30th-celebration-ultra-premium-collection-day', True),
-              ('UPC23', 'https://www.cdmc.cz/premiove-kolekce/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', True),
-              ('UPC24', 'https://www.cdmc.cz/premiove-kolekce/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', True),
-              ('UPC25', 'https://www.blacklotus.cz/pokemon-tcg---30th-celebrations-ultra-premium-collection-night/', True),
-              ('UPC26', 'https://www.blacklotus.cz/pokemon-tcg---30th-celebrations-ultra-premium-collection-day/', True)
+              ('UPC23', 'https://www.cdmc.cz/premiove-kolekce/pokemon-tcg--30th-celebration-ultra-premium-collection-night/', False),
+              ('UPC24', 'https://www.cdmc.cz/premiove-kolekce/pokemon-tcg--30th-celebration-ultra-premium-collection-day/', False),
+              ('UPC25', 'https://www.blacklotus.cz/pokemon-tcg---30th-celebrations-ultra-premium-collection-night/', False),
+              ('UPC26', 'https://www.blacklotus.cz/pokemon-tcg---30th-celebrations-ultra-premium-collection-day/', False)
           ]
 
           headers = {
@@ -242,28 +250,30 @@ jobs:
                   locale='cs-CZ',
                   viewport={'width': 1366, 'height': 900}
               )
+              # Blokujeme obrázky, fonty a styly pro maximální rychlost
+              context.route("**/*", lambda route: route.abort() if route.request.resource_type in ["image", "stylesheet", "font", "media"] else route.continue_())
               page = context.new_page()
 
               for shop_name, url, use_browser in urls_to_check:
                   html = ""
                   try:
                       if use_browser:
-                          page.goto(url, wait_until='domcontentloaded', timeout=30000)
-                          page.wait_for_timeout(4000)
+                          page.goto(url, wait_until='domcontentloaded', timeout=25000)
+                          page.wait_for_timeout(5500 if shop_name == 'Smarty' else 3000)
                           if shop_name == 'Najada' and '€' in page.content():
                               try:
                                   curr_btn = page.locator("header, nav").locator("button, a, [role='button'], div, span").filter(has_text=re.compile(r'^\s*(EUR|€)\s*$')).first
-                                  if curr_btn.is_visible(timeout=2000):
+                                  if curr_btn.is_visible(timeout=1500):
                                       curr_btn.click()
-                                      page.wait_for_timeout(1000)
+                                      page.wait_for_timeout(800)
                                       czk_opt = page.locator("button, a, li, div, span").filter(has_text=re.compile(r'^\s*(CZK|Kč)\s*$')).first
-                                      if czk_opt.is_visible(timeout=2000):
+                                      if czk_opt.is_visible(timeout=1500):
                                           czk_opt.click()
-                                          page.wait_for_timeout(3000)
+                                          page.wait_for_timeout(2000)
                               except Exception:
                                   pass
                           page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)")
-                          page.wait_for_timeout(1500)
+                          page.wait_for_timeout(500)
                           html = page.content()
                       else:
                           resp = requests.get(url, headers=headers, timeout=15)
@@ -294,19 +304,7 @@ jobs:
                       card_text = ""
                       price = None
 
-                      if 'blaznidohracek.cz' in url:
-                          main_col = h1.parent if h1 else soup.body
-                          while main_col and main_col.parent and main_col.parent.name not in ['body', 'html']:
-                              txt = main_col.get_text(" ", strip=True)
-                              if 'DPH:' in txt and 'Kč' in txt:
-                                  m = re.search(r'DPH:\s*\d+\s*%.*?(\d[\d\s\xa0]*)\s*Kč', txt)
-                                  if m:
-                                      num = int(re.sub(r'\s+', '', m.group(1)))
-                                      price = f"{num:,}".replace(",", " ") + " Kč"
-                                      card_text = txt
-                                      break
-                              main_col = main_col.parent
-                      elif h1:
+                      if h1:
                           parent = h1.parent
                           for _ in range(7):
                               if not parent:
@@ -329,7 +327,7 @@ jobs:
                               'url': url
                           }
                       else:
-                          print(f"[{shop_name}] Debug - title: '{title}', price: '{price}', len_html: {len(html)}")
+                          print(f"[{shop_name}] Debug - title: '{title}', price: '{price}'")
                   elif shop_name == 'Najada':
                       for a in soup.find_all('a', href=True):
                           if a.find_parent(['header', 'nav', 'footer']):
