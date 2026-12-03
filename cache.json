@@ -1223,23 +1223,7 @@
     "in_stock": true,
     "price": "1 988 Kč"
   },
-  "UPC1_Pokémon TCG: ME06 Delta Reign - Booster": {
-    "in_stock": true,
-    "price": "649 Kč"
-  },
-  "UPC2_Pokémon TCG: ME06 Delta Reign - Booster": {
-    "in_stock": true,
-    "price": "649 Kč"
-  },
-  "UPC3_Značka: POKÉMON": {
-    "in_stock": false,
-    "price": "6 629 Kč"
-  },
   "UPC3_Luxusní box Pokémon TCG: 30th Celebration Ultra-Premium Collection – Night s 30 boostery, podložkou a promo kartami .": {
-    "in_stock": false,
-    "price": "6 629 Kč"
-  },
-  "UPC4_Značka: POKÉMON": {
     "in_stock": false,
     "price": "6 629 Kč"
   },
@@ -1247,36 +1231,28 @@
     "in_stock": false,
     "price": "6 629 Kč"
   },
-  "UPC5_Pokémon Pokémon TCG: 30th Celebration Battle Deck - Umbreon ex": {
-    "in_stock": true,
-    "price": "749 Kč"
+  "UPC5_Pokémon Pokémon TCG: 30th Celebration Ultra Premium Collection - Night": {
+    "in_stock": false,
+    "price": "6 499 Kč"
   },
-  "UPC5_Pokémon Pokémon TCG: First Partner Illustration Collection - Series 3": {
-    "in_stock": true,
-    "price": "899 Kč"
+  "UPC6_Pokémon Pokémon TCG: 30th Celebration Ultra Premium Collection - Day": {
+    "in_stock": false,
+    "price": "6 499 Kč"
   },
-  "UPC5_Pokémon Pokémon: Lumiose City Mini Tin": {
-    "in_stock": true,
-    "price": "349 Kč"
+  "UPC7_Pokémon 30th Celebration Ultra-Premium Collection - Night": {
+    "in_stock": false,
+    "price": "2 000 Kč"
   },
-  "UPC5_Pokémon Pokémon TCG: 30th Celebration Battle Deck - Espeon ex": {
-    "in_stock": true,
-    "price": "749 Kč"
+  "UPC8_Pokémon 30th Celebration Ultra-Premium Collection - Day": {
+    "in_stock": false,
+    "price": "2 000 Kč"
   },
-  "UPC6_Pokémon Pokémon: Lumiose City Mini Tin": {
+  "UPC11_Karetní hra Pokémon TCG: 30th Celebration - Ultra-Premium Collection - Night": {
     "in_stock": true,
-    "price": "349 Kč"
+    "price": "8 999 Kč"
   },
-  "UPC6_Pokémon Pokémon TCG: 30th Celebration Battle Deck - Espeon ex": {
+  "UPC12_Karetní hra Pokémon TCG: 30th Celebration - Ultra-Premium Collection - Day": {
     "in_stock": true,
-    "price": "749 Kč"
-  },
-  "UPC6_Pokémon Pokémon TCG: Delta Reign Booster": {
-    "in_stock": true,
-    "price": "149 Kč"
-  },
-  "UPC6_Pokémon Pokémon TCG: Deck Crafters Collection 2026": {
-    "in_stock": true,
-    "price": "399 Kč"
+    "price": "8 999 Kč"
   }
 }
