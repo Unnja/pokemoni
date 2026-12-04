@@ -1350,5 +1350,21 @@
   "Najada_Black Bolt Jumbo Booster (čínsky)": {
     "in_stock": true,
     "price": "329 Kč"
+  },
+  "Najada_White Flare Slim Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "999 Kč"
+  },
+  "Najada_Black Bolt Slim Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "999 Kč"
+  },
+  "Najada_Black Bolt Slim Booster (čínsky)": {
+    "in_stock": true,
+    "price": "75 Kč"
+  },
+  "Najada_White Flare Slim Booster (Chinese)": {
+    "in_stock": true,
+    "price": "75 Kč"
   }
 }
