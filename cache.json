@@ -1326,5 +1326,9 @@
   "UPC10_Pokémon TCG: 30th Celebration Ultra Premium Collection - Day": {
     "in_stock": false,
     "price": "6 909 Kč"
+  },
+  "Ceskatrafika_Pokémon TCG Mega Zygarde ex Premium collection": {
+    "in_stock": true,
+    "price": "1 199 Kč"
   }
 }
