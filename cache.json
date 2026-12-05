@@ -65,7 +65,7 @@
   },
   "Veselý drak_Pokémon Chaos Rising Elite Trainer Box": {
     "in_stock": true,
-    "price": "2 199 Kč"
+    "price": "1 699 Kč"
   },
   "Veselý drak_Pokémon Perfect Order Elite Trainer Box - 2. jakost": {
     "in_stock": true,
@@ -1418,5 +1418,9 @@
   "Najada_Black Bolt Slim Booster Box (čínsky)": {
     "in_stock": true,
     "price": "999 Kč"
+  },
+  "Veselý drak_Pokémon Chaos Rising Elite Trainer Box - 2. jakost": {
+    "in_stock": true,
+    "price": "1 699 Kč"
   }
 }
