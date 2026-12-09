@@ -1012,7 +1012,7 @@
     "price": "2 699 Kč"
   },
   "Smarty_Pokémon TCG: ME06 Delta Reign - Elite Trainer box": {
-    "in_stock": true,
+    "in_stock": false,
     "price": "1 445 Kč"
   },
   "Smarty_Pokémon TCG: 25th Celebration Golden Box (Japanese)": {
@@ -1456,7 +1456,7 @@
     "price": "999 Kč"
   },
   "Smarty_Pokémon TCG: 30th Celebration Booster Bundle": {
-    "in_stock": true,
+    "in_stock": false,
     "price": "743 Kč"
   },
   "Smarty_Pokémon TCG: 30th Celebration Poster Collection": {
