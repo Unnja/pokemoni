@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Cache Playwright browsers
         id: playwright-cache
         uses: actions/cache@v4
@@ -149,7 +149,8 @@ jobs:
               out_keywords = [
                   'vyprodáno', 'není skladem', 'nedostupné', 'na dotaz', 'na objednávku',
                   'momentálně nedostupné', 'dočasně nedostupné', 'není k dispozici',
-                  'hlídat dostupnost', 'sold out', 'připravujeme', 'nelze zakoupit',
+                  'není momentálně dostupný', 'nemáme dostupné',
+                  'hlídat dostupnost', 'hlídat produkt', 'sold out', 'připravujeme', 'nelze zakoupit',
                   'těšíme se', 'brzy v prodeji', 'již brzy',
                   'dostupné v jiných prodejnách', 'poslední kus v prodejně',
                   'pouze na prodejnách', 'skladem na prodejnách'
@@ -172,16 +173,52 @@ jobs:
                   return False, '❌ Nedostupné'
               return True, 'ℹ️ Pravděpodobně skladem'
 
-          def extract_price(text):
-              matches = re.findall(r'(?<!\d)(\d{1,3}(?:[\s\xa0]\d{3})*|\d{1,5})(?:[.,]\d{1,2})?(?:\s*,-|\s*Kč|\s*€)', text)
+          def extract_price(text, prefer_first=False):
+              cleaned = re.sub(
+                  r'(?:doprav[aouy]\s+zdarma|nákupu\s+nad|objednávk\w*\s+nad|splátk\w*|měsíčně)[^.\n]{0,45}',
+                  '',
+                  text,
+                  flags=re.I
+              )
+              matches = re.findall(r'(?<!\d)(\d{1,3}(?:[\s\xa0]\d{3})*|\d{1,5})(?:[.,]\d{1,2})?(?:\s*,-|\s*Kč|\s*€)', cleaned)
               valid_prices = []
               for m in matches:
                   num = int(re.sub(r'\s+', '', m))
                   if 30 <= num <= 50000:
                       clean_str = f"{num:,}".replace(",", " ")
-                      currency = "€" if "€" in text else "Kč"
+                      currency = "€" if "€" in cleaned else "Kč"
                       valid_prices.append(f"{clean_str} {currency}")
-              return valid_prices[-1] if valid_prices else None
+              if not valid_prices:
+                  return None
+              return valid_prices[0] if prefer_first else valid_prices[-1]
+
+          def extract_detail_price(soup, container):
+              for sel in ['meta[property="product:price:amount"]', 'meta[itemprop="price"]', '[itemprop="price"]']:
+                  el = soup.select_one(sel)
+                  if el:
+                      raw_val = el.get('content') or el.get_text(" ", strip=True)
+                      if raw_val:
+                          m = re.search(r'(\d[\d\s\xa0]*)(?:[.,]\d{1,2})?', str(raw_val))
+                          if m:
+                              num = int(re.sub(r'\s+', '', m.group(1)))
+                              if 100 <= num <= 50000:
+                                  return f"{num:,}".replace(",", " ") + " Kč"
+              if container:
+                  txt = container.get_text(" ", strip=True)
+                  m_dph = re.search(r'Cena\s*s\s*DPH\s*:?\s*(\d[\d\s\xa0]*)\s*Kč', txt, flags=re.I)
+                  if m_dph:
+                      num = int(re.sub(r'\s+', '', m_dph.group(1)))
+                      if 100 <= num <= 50000:
+                          return f"{num:,}".replace(",", " ") + " Kč"
+                  for el in container.select('[class*="price"], [class*="cena"]'):
+                      cls_str = " ".join(el.get('class', [])).lower()
+                      if any(bad in cls_str for bad in ['old', 'orig', 'regular', 'bezn', 'puvod', 'doprava', 'shipping']):
+                          continue
+                      p = extract_price(el.get_text(" ", strip=True), prefer_first=True)
+                      if p:
+                          return p
+                  return extract_price(txt, prefer_first=True)
+              return None
 
           def evaluate_item(shop_name, title, price, in_stock, stock_label, product_url):
               item_id = f"{shop_name}_{title}"
@@ -244,7 +281,6 @@ jobs:
                   locale='cs-CZ',
                   viewport={'width': 1366, 'height': 900}
               )
-              # Blokujeme obrázky, fonty a styly pro maximální rychlost
               context.route("**/*", lambda route: route.abort() if route.request.resource_type in ["image", "stylesheet", "font", "media"] else route.continue_())
               page = context.new_page()
 
@@ -296,7 +332,7 @@ jobs:
                       title = clean_title_text(raw_title)
 
                       card_text = ""
-                      price = None
+                      product_box = None
 
                       if h1:
                           parent = h1.parent
@@ -305,12 +341,13 @@ jobs:
                                   break
                               txt = parent.get_text(" ", strip=True)
                               if len(txt) < 2500:
-                                  p_found = extract_price(txt)
-                                  if p_found:
-                                      price = p_found
+                                  if extract_price(txt):
                                       card_text = txt
+                                      product_box = parent
                                       break
                               parent = parent.parent
+
+                      price = extract_detail_price(soup, product_box)
 
                       if title and price:
                           in_stock, stock_label = detect_stock(card_text, strict=True)
