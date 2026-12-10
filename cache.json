@@ -1486,5 +1486,9 @@
   "Najada_Black Bolt Slim Booster Box (čínsky)": {
     "in_stock": true,
     "price": "999 Kč"
+  },
+  "Smarty_Pokémon TCG: 30th Celebration Greninja ex Box": {
+    "in_stock": false,
+    "price": "619 Kč"
   }
 }
