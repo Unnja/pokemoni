@@ -17,19 +17,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install Python dependencies
+        run: |
+          pip install requests beautifulsoup4 playwright
+          echo "PW_VERSION=$(python -c 'import importlib.metadata; print(importlib.metadata.version("playwright"))')" >> $GITHUB_ENV
+
       - name: Cache Playwright browsers
-        id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-chromium
+          key: ${{ runner.os }}-playwright-${{ env.PW_VERSION }}
 
-      - name: Install dependencies
-        run: |
-          pip install requests beautifulsoup4 playwright
-          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
-            playwright install chromium
-          fi
+      - name: Install Playwright Chromium
+        run: playwright install chromium
 
       - name: Run tracking script
         env:
