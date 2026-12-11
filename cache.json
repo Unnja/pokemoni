@@ -984,8 +984,8 @@
     "price": "69 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Elite Trainer Box": {
-    "in_stock": true,
-    "price": "269 Kč"
+    "in_stock": false,
+    "price": "1 799 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: Mega Forces Tin - Zeraora ex": {
     "in_stock": true,
@@ -1452,8 +1452,8 @@
     "price": "349 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
-    "in_stock": false,
-    "price": "899 Kč"
+    "in_stock": true,
+    "price": "99 Kč"
   },
   "Najada_Delta Reign Booster": {
     "in_stock": true,
