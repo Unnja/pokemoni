@@ -756,7 +756,7 @@
     "price": "6 499 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Ditto Premium Collection": {
-    "in_stock": true,
+    "in_stock": false,
     "price": "1 549 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Figure Collection - Mewtwo": {
@@ -1502,5 +1502,9 @@
   "Veselý drak_Pokémon Prismatic Evolutions Figure Collection - 2. jakost": {
     "in_stock": true,
     "price": "7 199 Kč"
+  },
+  "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
+    "in_stock": true,
+    "price": "99 Kč"
   }
 }
