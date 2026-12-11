@@ -1480,7 +1480,7 @@
     "price": "2 779 Kč"
   },
   "Najada_Collect 151 Surprises Jumbo Booster Box (Čínský)": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "2 269 Kč"
   },
   "Najada_White Flare Slim Booster Box (čínsky)": {
@@ -1502,9 +1502,5 @@
   "Veselý drak_Pokémon Prismatic Evolutions Figure Collection - 2. jakost": {
     "in_stock": true,
     "price": "7 199 Kč"
-  },
-  "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
-    "in_stock": true,
-    "price": "99 Kč"
   }
 }
