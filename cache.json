@@ -1451,18 +1451,6 @@
     "in_stock": true,
     "price": "349 Kč"
   },
-  "Najada_Delta Reign Booster": {
-    "in_stock": true,
-    "price": "37 €"
-  },
-  "Najada_Pitch Black Booster Bundle": {
-    "in_stock": true,
-    "price": "37 €"
-  },
-  "Najada_Pitch Black Booster": {
-    "in_stock": true,
-    "price": "37 €"
-  },
   "Smarty_Pokémon TCG: 30th Celebration Greninja ex Box": {
     "in_stock": false,
     "price": "619 Kč"
@@ -1474,26 +1462,6 @@
   "Veselý drak_Plechovka Pokémon Mega Moonlit Tin - Mega Clefable ex": {
     "in_stock": true,
     "price": "799 Kč"
-  },
-  "Najada_Terastal Festival ex Booster Box (asijsky)": {
-    "in_stock": true,
-    "price": "113 €"
-  },
-  "Najada_Collect 151 Surprises Jumbo Booster Box (Čínský)": {
-    "in_stock": false,
-    "price": "92 €"
-  },
-  "Najada_White Flare Slim Booster Box (čínsky)": {
-    "in_stock": true,
-    "price": "40 €"
-  },
-  "Najada_Black Bolt Jumbo Booster Box (čínsky)": {
-    "in_stock": true,
-    "price": "61 €"
-  },
-  "Najada_Black Bolt Slim Booster Box (čínsky)": {
-    "in_stock": true,
-    "price": "40 €"
   },
   "Veselý drak_Pokémon karty Marnie’s Determination Exclusive Gift Box - čínský": {
     "in_stock": true,
@@ -1514,5 +1482,37 @@
   "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
     "in_stock": false,
     "price": "899 Kč"
+  },
+  "Najada_Delta Reign Booster": {
+    "in_stock": true,
+    "price": "155 Kč"
+  },
+  "Najada_Pitch Black Booster Bundle": {
+    "in_stock": true,
+    "price": "929 Kč"
+  },
+  "Najada_Pitch Black Booster": {
+    "in_stock": true,
+    "price": "155 Kč"
+  },
+  "Najada_Terastal Festival ex Booster Box (asijsky)": {
+    "in_stock": true,
+    "price": "2 779 Kč"
+  },
+  "Najada_Collect 151 Surprises Jumbo Booster Box (Čínský)": {
+    "in_stock": false,
+    "price": "2 269 Kč"
+  },
+  "Najada_White Flare Slim Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "999 Kč"
+  },
+  "Najada_Black Bolt Jumbo Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "1 499 Kč"
+  },
+  "Najada_Black Bolt Slim Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "999 Kč"
   }
 }
