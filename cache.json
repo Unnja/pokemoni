@@ -1480,7 +1480,7 @@
     "price": "2 779 Kč"
   },
   "Najada_Collect 151 Surprises Jumbo Booster Box (Čínský)": {
-    "in_stock": true,
+    "in_stock": false,
     "price": "2 269 Kč"
   },
   "Najada_White Flare Slim Booster Box (čínsky)": {
@@ -1510,5 +1510,9 @@
   "Smarty_Pokémon TCG: ME02 Phantasmal Flames - Booster": {
     "in_stock": false,
     "price": "123 Kč"
+  },
+  "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
+    "in_stock": true,
+    "price": "99 Kč"
   }
 }
