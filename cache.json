@@ -1479,10 +1479,6 @@
     "in_stock": false,
     "price": "123 Kč"
   },
-  "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
-    "in_stock": true,
-    "price": "79 Kč"
-  },
   "Najada_Delta Reign Booster": {
     "in_stock": true,
     "price": "155 Kč"
@@ -1518,5 +1514,9 @@
   "Smarty_Pokémon TCG: 30th Celebration Tech Sticker Collection": {
     "in_stock": false,
     "price": "495 Kč"
+  },
+  "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
+    "in_stock": true,
+    "price": "79 Kč"
   }
 }
