@@ -1376,7 +1376,7 @@
     "price": "399 Kč"
   },
   "Najada_Collect 151 Surprises Jumbo Booster (čínsky)": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "469 Kč"
   },
   "Najada_30th Celebration: Umbreon ex Battle Deck": {
@@ -1514,9 +1514,5 @@
   "Smarty_Pokémon TCG: 30th Celebration Tech Sticker Collection": {
     "in_stock": false,
     "price": "495 Kč"
-  },
-  "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
-    "in_stock": true,
-    "price": "79 Kč"
   }
 }
