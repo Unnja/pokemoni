@@ -596,7 +596,7 @@
     "price": "1 749 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Ditto Premium Collection": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "1 499 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Figure Collection - Mewtwo": {
@@ -812,7 +812,7 @@
     "price": "899 Kč"
   },
   "Blindbox_Pokémon Pokémon Pitch Black Booster": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "149 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: First Partner Illustration Collection - Series 2": {
@@ -1516,11 +1516,11 @@
     "price": "999 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Tech Sticker Collection - Exeggutor": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "649 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Tech Sticker Collection - Lucario": {
-    "in_stock": false,
+    "in_stock": true,
     "price": "649 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
