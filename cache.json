@@ -1475,52 +1475,20 @@
     "in_stock": false,
     "price": "123 Kč"
   },
-  "Najada_Pitch Black Booster Bundle": {
-    "in_stock": true,
-    "price": "37 €"
-  },
   "Smarty_Pokémon TCG: 30th Celebration Tech Sticker Collection": {
     "in_stock": false,
     "price": "495 Kč"
-  },
-  "Najada_Delta Reign Booster": {
-    "in_stock": true,
-    "price": "37 €"
   },
   "Najada_30th Celebration Elite Trainer Box": {
     "in_stock": true,
     "price": "2 899 Kč"
   },
-  "Najada_Pitch Black Booster": {
-    "in_stock": true,
-    "price": "37 €"
-  },
-  "Najada_Terastal Festival ex Booster Box (asijsky)": {
-    "in_stock": true,
-    "price": "113 €"
-  },
-  "Najada_Collect 151 Surprises Jumbo Booster Box (Čínský)": {
-    "in_stock": false,
-    "price": "92 €"
-  },
-  "Najada_White Flare Slim Booster Box (čínsky)": {
-    "in_stock": true,
-    "price": "40 €"
-  },
-  "Najada_Black Bolt Jumbo Booster Box (čínsky)": {
-    "in_stock": true,
-    "price": "61 €"
-  },
-  "Najada_Black Bolt Slim Booster Box (čínsky)": {
-    "in_stock": true,
-    "price": "40 €"
-  },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Tech Sticker Collection - Exeggutor": {
-    "in_stock": true,
+    "in_stock": false,
     "price": "649 Kč"
   },
   "Blindbox_Pokémon Pokémon TCG: 30th Celebration Tech Sticker Collection - Lucario": {
-    "in_stock": true,
+    "in_stock": false,
     "price": "649 Kč"
   },
   "Cech_Pokémon TCG: 30th Celebration Booster Bundle": {
@@ -1534,5 +1502,37 @@
   "Blindbox_Pokémon Pokémon Phantasmal Flames Booster": {
     "in_stock": false,
     "price": "149 Kč"
+  },
+  "Najada_Delta Reign Booster": {
+    "in_stock": true,
+    "price": "155 Kč"
+  },
+  "Najada_Pitch Black Booster Bundle": {
+    "in_stock": true,
+    "price": "929 Kč"
+  },
+  "Najada_Pitch Black Booster": {
+    "in_stock": true,
+    "price": "155 Kč"
+  },
+  "Najada_Terastal Festival ex Booster Box (asijsky)": {
+    "in_stock": true,
+    "price": "2 779 Kč"
+  },
+  "Najada_Collect 151 Surprises Jumbo Booster Box (Čínský)": {
+    "in_stock": false,
+    "price": "2 269 Kč"
+  },
+  "Najada_White Flare Slim Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "999 Kč"
+  },
+  "Najada_Black Bolt Jumbo Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "1 499 Kč"
+  },
+  "Najada_Black Bolt Slim Booster Box (čínsky)": {
+    "in_stock": true,
+    "price": "999 Kč"
   }
 }
